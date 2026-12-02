@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 using Unity.VisualScripting;
 using UnityEngine;
 
-struct Node
+public struct Node
 {
     public Node(bool passable_, GameObject obj_)
     {
@@ -24,8 +24,9 @@ struct Node
 public class MyNavMesh : MonoBehaviour
 {
     Node[,] GOs = new Node[40,40];
-    List<Node> currentPath = null;
+    public List<Node> currentPath = null;
 
+    public bool debugNodes = true;
     public GameObject enemy;
     public GameObject Player;
 
@@ -52,7 +53,7 @@ public class MyNavMesh : MonoBehaviour
 
         if (pathfind)
         {
-            currentPath = Astar(enemy.transform.position.x, enemy.transform.position.z, Player.transform.position.x, Player.transform.position.z);
+            Astar(enemy.transform.position.x, enemy.transform.position.z, Player.transform.position.x, Player.transform.position.z);
 
             
             pathfind = false;
@@ -87,7 +88,11 @@ public class MyNavMesh : MonoBehaviour
             {
                 GameObject a = Instantiate(cube, new Vector3(x + 0.5f, 1, y + 0.5f), Quaternion.identity);
                 a.transform.localScale = Vector3.one * gridResolution * 0.9f;
-                a.GetComponent<MeshRenderer>().enabled = false;
+                if (debugNodes != true)
+                {
+                    a.GetComponent<MeshRenderer>().enabled = false;
+                }
+                    
                 Node node = new(false, a);
                 GOs[x, y] = node;
             }
@@ -101,7 +106,7 @@ public class MyNavMesh : MonoBehaviour
                                   GOs[x- 1, z+ 1], GOs[x- 1, z- 1], GOs[x- 1, z],};
     }
 
-    List<Node> Astar(float xOrigin, float zOrigin, float xDest, float zDest)
+    public void Astar(float xOrigin, float zOrigin, float xDest, float zDest)
     {
         List<Node> path = new List<Node>();
         path.Add(GOs[(int)xOrigin, (int)zOrigin]);
@@ -113,7 +118,7 @@ public class MyNavMesh : MonoBehaviour
             node.obj.GetComponent<MeshRenderer>().material.color = new Color(0, 0, 0, 1);
         }
 
-        return path;
+        currentPath = path;
     }
 
     List<Node> evaluateAdjacentNodes(List<Node> pathSoFar, Node dest) // return node with lowest heuristic
@@ -155,7 +160,7 @@ public class MyNavMesh : MonoBehaviour
     }
 
     float moveTime = 0.5f;
-    IEnumerator traversePath(List<Node> path)
+    public IEnumerator traversePath(List<Node> path)
     {
         Debug.Log("start movement");
         Node current, next;
@@ -174,5 +179,10 @@ public class MyNavMesh : MonoBehaviour
             Debug.Log("next node");
             //if (x == path.Count - 2) { yield break; }
         }
+    }
+
+    public void startTraverseCoroutine()
+    {
+        StartCoroutine(nameof(traversePath), currentPath);
     }
 }

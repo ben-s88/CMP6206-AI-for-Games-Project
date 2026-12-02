@@ -16,7 +16,9 @@ MonoBehaviour:
   m_Description: 
   m_Nodes:
   - rid: 6092085387202658621
-  m_VersionTimestamp: 639306113192595586
+  - rid: 7036697454180040768
+  - rid: 7036697454180041348
+  m_VersionTimestamp: 639318229246153515
   m_SerializedVersion: 3
   m_DebugInfo: {fileID: 1894037215314612791}
   m_RuntimeGraph: {fileID: 8158877876312690392}
@@ -38,6 +40,41 @@ MonoBehaviour:
     Variables: []
     NamedChildren: []
     IsPlaceholder: 0
+  - Name: path to location
+    Story: '[Agent] moves to target [location]'
+    RuntimeTypeString: PathToLocationAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+    RuntimeTypeID:
+      m_Value0: 2883189921736862196
+      m_Value1: 16239322572212474547
+    Variables:
+    - Name: Agent
+      Type:
+        m_SerializableType: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0,
+          Culture=neutral, PublicKeyToken=null
+      Tooltip: 
+    - Name: Location
+      Type:
+        m_SerializableType: UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0,
+          Culture=neutral, PublicKeyToken=null
+      Tooltip: 
+    NamedChildren: []
+    IsPlaceholder: 0
+  - Name: Start On Event Message
+    Story: 'When a message is received on [ChannelVariable]'
+    RuntimeTypeString: Unity.Behavior.StartOnEvent, Unity.Behavior, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+    RuntimeTypeID:
+      m_Value0: 3356300611230043817
+      m_Value1: 5497005381991559097
+    Variables:
+    - Name: ChannelVariable
+      Type:
+        m_SerializableType: Unity.Behavior.BlackboardVariable, Unity.Behavior, Version=0.0.0.0,
+          Culture=neutral, PublicKeyToken=null
+      Tooltip: 
+    NamedChildren: []
+    IsPlaceholder: 0
   m_Blackboards: []
   m_MainBlackboardAuthoringAsset: {fileID: 4430876928135196262}
   m_CommandBuffer:
@@ -54,7 +91,7 @@ MonoBehaviour:
     - rid: 6092085387202658621
       type: {class: StartNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
       data:
-        Position: {x: 0, y: 0}
+        Position: {x: 171.5748, y: -87.4266}
         ID:
           m_Value0: 16886591268895618892
           m_Value1: 8750988010416093240
@@ -68,7 +105,7 @@ MonoBehaviour:
           m_Value0: 3335272451348827663
           m_Value1: 11549843281177505721
         m_FieldValues: []
-        Repeat: 1
+        Repeat: 0
         AllowMultipleRepeatsPerTick: 0
     - rid: 6092085387202658622
       type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
@@ -79,6 +116,191 @@ MonoBehaviour:
         m_NodeModel:
           rid: 6092085387202658621
         m_Connections: []
+    - rid: 7036697454180040768
+      type: {class: ActionNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        Position: {x: -71.964066, y: 69.32173}
+        ID:
+          m_Value0: 11937679494064970883
+          m_Value1: 7582693762754292948
+        Parents: []
+        PortModels:
+        - rid: 7036697454180040769
+        - rid: 7036697454180040770
+        NodeType:
+          m_SerializableType: PathToLocationAction, Assembly-CSharp, Version=0.0.0.0,
+            Culture=neutral, PublicKeyToken=null
+        NodeTypeID:
+          m_Value0: 2883189921736862196
+          m_Value1: 16239322572212474547
+        m_FieldValues:
+        - rid: 7036697454180040771
+        - rid: 7036697454180041529
+    - rid: 7036697454180040769
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: InputPort
+        m_PortDataFlowType: 0
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 7036697454180040768
+        m_Connections:
+        - rid: 7036697454180041349
+    - rid: 7036697454180040770
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: OutputPort
+        m_PortDataFlowType: 1
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 7036697454180040768
+        m_Connections: []
+    - rid: 7036697454180040771
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Agent
+        Type:
+          m_SerializableType: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0,
+            Culture=neutral, PublicKeyToken=null
+        LocalValue:
+          rid: 7036697454180040773
+        LinkedVariable:
+          rid: 7036697454180040777
+    - rid: 7036697454180040773
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: {fileID: 0}
+    - rid: 7036697454180040777
+      type: {class: 'TypedVariableModel`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 1
+          m_Value1: 0
+        Name: Self
+        IsExposed: 1
+        m_IsShared: 0
+        m_Value: {fileID: 0}
+    - rid: 7036697454180041348
+      type: {class: StartOnEventModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        Position: {x: -70.76711, y: -95.25652}
+        ID:
+          m_Value0: 16155586962576972105
+          m_Value1: 2867345871124496017
+        Parents: []
+        PortModels:
+        - rid: 7036697454180041349
+        NodeType:
+          m_SerializableType: Unity.Behavior.StartOnEvent, Unity.Behavior, Version=0.0.0.0,
+            Culture=neutral, PublicKeyToken=null
+        NodeTypeID:
+          m_Value0: 3356300611230043817
+          m_Value1: 5497005381991559097
+        m_FieldValues:
+        - rid: 7036697454180041358
+        - rid: 7036697454180041361
+        TriggerBehavior: 0
+    - rid: 7036697454180041349
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: OutputPort
+        m_PortDataFlowType: 1
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 7036697454180041348
+        m_Connections:
+        - rid: 7036697454180040769
+    - rid: 7036697454180041358
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: ChannelVariable
+        Type:
+          m_SerializableType: Unity.Behavior.EventChannelBase, Unity.Behavior, Version=0.0.0.0,
+            Culture=neutral, PublicKeyToken=null
+        LocalValue:
+          rid: 7036697454180041359
+        LinkedVariable:
+          rid: 7036697454180041360
+    - rid: 7036697454180041359
+      type: {class: 'BlackboardVariable`1[[Unity.Behavior.EventChannelBase, Unity.Behavior]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: {fileID: 0}
+    - rid: 7036697454180041360
+      type: {class: 'TypedVariableModel`1[[SoundEvent, Assembly-CSharp]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 14438633203986228573
+          m_Value1: 8715699120512816333
+        Name: New SoundEvent
+        IsExposed: 1
+        m_IsShared: 0
+        m_Value: {fileID: 0}
+    - rid: 7036697454180041361
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: location
+        Type:
+          m_SerializableType: UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0,
+            Culture=neutral, PublicKeyToken=null
+        LocalValue:
+          rid: 7036697454180041362
+        LinkedVariable:
+          rid: 7036697454180041414
+    - rid: 7036697454180041362
+      type: {class: 'BlackboardVariable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: {x: 0, y: 0, z: 0}
+    - rid: 7036697454180041414
+      type: {class: 'TypedVariableModel`1[[UnityEngine.Vector3, UnityEngine.CoreModule]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 11062610406328161935
+          m_Value1: 15098041436669799353
+        Name: SoundLocation
+        IsExposed: 1
+        m_IsShared: 0
+        m_Value: {x: 0, y: 0, z: 0}
+    - rid: 7036697454180041529
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Location
+        Type:
+          m_SerializableType: UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0,
+            Culture=neutral, PublicKeyToken=null
+        LocalValue:
+          rid: 7036697454180041531
+        LinkedVariable:
+          rid: 7036697454180041543
+    - rid: 7036697454180041531
+      type: {class: 'BlackboardVariable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: {x: 0, y: 0, z: 0}
+    - rid: 7036697454180041543
+      type: {class: 'TypedVariableModel`1[[UnityEngine.Vector3, UnityEngine.CoreModule]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 11062610406328161935
+          m_Value1: 15098041436669799353
+        Name: SoundLocation
+        IsExposed: 0
+        m_IsShared: 0
+        m_Value: {x: 0, y: 0, z: 0}
 --- !u!114 &1894037215314612791
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -105,11 +327,14 @@ MonoBehaviour:
   m_Name: EnemyBT Blackboard
   m_EditorClassIdentifier: Unity.Behavior.Authoring::Unity.Behavior.BehaviorBlackboardAuthoringAsset
   AssetID:
-    m_Value0: 0
-    m_Value1: 0
+    m_Value0: 300666099797395994
+    m_Value1: 17623959396930918985
   m_Variables:
   - rid: 6092085387202658623
-  m_VersionTimestamp: 639306113192406937
+  - rid: 7036697454180041027
+  - rid: 7036697454180041341
+  - rid: 7036697454180041398
+  m_VersionTimestamp: 639318229105098085
   m_CommandBuffer:
     m_Commands: []
   m_RuntimeBlackboardAsset: {fileID: 6112209154632182758}
@@ -126,6 +351,36 @@ MonoBehaviour:
         IsExposed: 1
         m_IsShared: 0
         m_Value: {fileID: 0}
+    - rid: 7036697454180041027
+      type: {class: 'TypedVariableModel`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 1398121074993434466
+          m_Value1: 4959760048821814101
+        Name: Target
+        IsExposed: 1
+        m_IsShared: 0
+        m_Value: {fileID: 0}
+    - rid: 7036697454180041341
+      type: {class: 'TypedVariableModel`1[[SoundEvent, Assembly-CSharp]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 14438633203986228573
+          m_Value1: 8715699120512816333
+        Name: New SoundEvent
+        IsExposed: 1
+        m_IsShared: 0
+        m_Value: {fileID: 11400000, guid: 3827d0a3638d641438c08cc27e83b918, type: 2}
+    - rid: 7036697454180041398
+      type: {class: 'TypedVariableModel`1[[UnityEngine.Vector3, UnityEngine.CoreModule]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 11062610406328161935
+          m_Value1: 15098041436669799353
+        Name: SoundLocation
+        IsExposed: 0
+        m_IsShared: 0
+        m_Value: {x: 0, y: 0, z: 0}
 --- !u!114 &6112209154632182758
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -138,13 +393,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c02bb70996b49eba31d0c206e28da24, type: 3}
   m_Name: EnemyBT Blackboard
   m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.RuntimeBlackboardAsset
-  VersionTimestamp: 639306113192406937
+  VersionTimestamp: 639318229105098085
   AssetID:
-    m_Value0: 0
-    m_Value1: 0
+    m_Value0: 300666099797395994
+    m_Value1: 17623959396930918985
   m_Blackboard:
     m_Variables:
     - rid: 6092085387202658624
+    - rid: 7036697454180041028
+    - rid: 7036697454180041342
+    - rid: 7036697454180041399
   m_SharedBlackboardVariableGuids: []
   references:
     version: 2
@@ -157,6 +415,30 @@ MonoBehaviour:
           m_Value1: 0
         Name: Self
         m_Value: {fileID: 0}
+    - rid: 7036697454180041028
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 1398121074993434466
+          m_Value1: 4959760048821814101
+        Name: Target
+        m_Value: {fileID: 0}
+    - rid: 7036697454180041342
+      type: {class: 'BlackboardVariable`1[[SoundEvent, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 14438633203986228573
+          m_Value1: 8715699120512816333
+        Name: New SoundEvent
+        m_Value: {fileID: 11400000, guid: 3827d0a3638d641438c08cc27e83b918, type: 2}
+    - rid: 7036697454180041399
+      type: {class: 'BlackboardVariable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 11062610406328161935
+          m_Value1: 15098041436669799353
+        Name: SoundLocation
+        m_Value: {x: 0, y: 0, z: 0}
 --- !u!114 &8158877876312690392
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -189,15 +471,89 @@ MonoBehaviour:
           rid: 6092085387202658626
         BlackboardGroupReferences: []
         Root:
-          rid: 6092085387202658627
-        m_VersionTimestamp: 639306113192595586
+          rid: 7036697454180041551
+        m_VersionTimestamp: 639318229246153515
     - rid: 6092085387202658626
       type: {class: BlackboardReference, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         m_Blackboard:
           rid: 6092085387202658628
         m_Source: {fileID: 6112209154632182758}
-    - rid: 6092085387202658627
+    - rid: 6092085387202658628
+      type: {class: Blackboard, ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        m_Variables:
+        - rid: 7036697454180041547
+        - rid: 7036697454180041548
+        - rid: 7036697454180041549
+        - rid: 7036697454180041550
+    - rid: 7036697454180041547
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 1
+          m_Value1: 0
+        Name: Self
+        m_Value: {fileID: 0}
+    - rid: 7036697454180041548
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 1398121074993434466
+          m_Value1: 4959760048821814101
+        Name: Target
+        m_Value: {fileID: 0}
+    - rid: 7036697454180041549
+      type: {class: 'BlackboardVariable`1[[SoundEvent, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 14438633203986228573
+          m_Value1: 8715699120512816333
+        Name: New SoundEvent
+        m_Value: {fileID: 11400000, guid: 3827d0a3638d641438c08cc27e83b918, type: 2}
+    - rid: 7036697454180041550
+      type: {class: 'BlackboardVariable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 11062610406328161935
+          m_Value1: 15098041436669799353
+        Name: SoundLocation
+        m_Value: {x: 0, y: 0, z: 0}
+    - rid: 7036697454180041551
+      type: {class: ParallelAllComposite, ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        ID:
+          m_Value0: 0
+          m_Value1: 0
+        Graph:
+          rid: 6092085387202658625
+        m_Parent:
+          rid: -2
+        m_Children:
+        - rid: 7036697454180041552
+        - rid: 7036697454180041553
+        m_RegisteredObservers: []
+    - rid: 7036697454180041552
+      type: {class: StartOnEvent, ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        ID:
+          m_Value0: 16155586962576972105
+          m_Value1: 2867345871124496017
+        Graph:
+          rid: 6092085387202658625
+        m_Parent:
+          rid: 7036697454180041551
+        m_Child:
+          rid: 7036697454180041554
+        ChannelVariable:
+          rid: 7036697454180041549
+        MessageVariables:
+        - rid: 7036697454180041550
+        - rid: -2
+        - rid: -2
+        - rid: -2
+        Mode: 0
+    - rid: 7036697454180041553
       type: {class: Start, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -206,21 +562,22 @@ MonoBehaviour:
         Graph:
           rid: 6092085387202658625
         m_Parent:
-          rid: -2
+          rid: 7036697454180041551
         m_Child:
           rid: -2
-        Repeat: 1
+        Repeat: 0
         AllowMultipleRepeatsPerTick: 0
-    - rid: 6092085387202658628
-      type: {class: Blackboard, ns: Unity.Behavior, asm: Unity.Behavior}
+    - rid: 7036697454180041554
+      type: {class: PathToLocationAction, ns: , asm: Assembly-CSharp}
       data:
-        m_Variables:
-        - rid: 6092085387202658629
-    - rid: 6092085387202658629
-      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 1
-          m_Value1: 0
-        Name: Self
-        m_Value: {fileID: 0}
+        ID:
+          m_Value0: 11937679494064970883
+          m_Value1: 7582693762754292948
+        Graph:
+          rid: 6092085387202658625
+        m_Parent:
+          rid: 7036697454180041552
+        Agent:
+          rid: 7036697454180041547
+        Location:
+          rid: 7036697454180041550
