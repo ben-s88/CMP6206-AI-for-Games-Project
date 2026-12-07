@@ -8,6 +8,7 @@ public class SoundManager : MonoBehaviour
     public SoundEvent soundEventChannel;
     public GameObject enemy;
     BlackboardVariable vrbl;
+    bool trigEvent = true;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     { 
@@ -16,9 +17,10 @@ public class SoundManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Time.time > 2.0f)
+        if (Time.time > 2.0f && trigEvent == true)
         {
             triggerSound(enemy.transform.position);
+            trigEvent = false;
         }
     }
 

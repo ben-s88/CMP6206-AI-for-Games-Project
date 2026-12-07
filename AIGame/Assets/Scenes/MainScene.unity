@@ -683,7 +683,7 @@ GameObject:
   - component: {fileID: 717706965}
   m_Layer: 0
   m_Name: NVM
-  m_TagString: Untagged
+  m_TagString: NVM
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -700,11 +700,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48f944584f16b5b46b36188d97ca1d98, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MyNavMesh
-  debugNodes: 0
+  debugNodes: 1
   enemy: {fileID: 1342124911}
   Player: {fileID: 2137155346}
   cube: {fileID: 4074797618294574063, guid: 75446ad0e8aec5f4dbc065c9f1e918e5, type: 3}
   gridResolution: 1
+  pathfind: 0
 --- !u!4 &717706966
 Transform:
   m_ObjectHideFlags: 0

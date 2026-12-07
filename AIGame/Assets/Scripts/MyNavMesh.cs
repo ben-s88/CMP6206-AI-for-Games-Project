@@ -33,7 +33,7 @@ public class MyNavMesh : MonoBehaviour
     public GameObject cube;
     public int gridResolution = 1;
 
-    bool pathfind = true;
+    public bool pathfind = true;
     bool nodesCollision = true;
     bool moveOnPath = true;
     // Start is called once before the first execution of Update after the MonoBehaviour is created

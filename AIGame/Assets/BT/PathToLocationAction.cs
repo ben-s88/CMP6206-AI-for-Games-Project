@@ -13,7 +13,7 @@ public partial class PathToLocationAction : Action
     MyNavMesh nvmScript;
     protected override Status OnStart()
     {
-        nvmScript = Agent.Value.GetComponent<MyNavMesh>();
+        nvmScript = GameObject.FindGameObjectWithTag("NVM").GetComponent<MyNavMesh>();
         nvmScript.Astar(Agent.Value.transform.position.x, Agent.Value.transform.position.z, Location.Value.x, Location.Value.z);
         nvmScript.startTraverseCoroutine();
         return Status.Running;
