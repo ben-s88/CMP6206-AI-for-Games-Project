@@ -23,6 +23,8 @@ public struct Node
 
 public class MyNavMesh : MonoBehaviour
 {
+    bool moving = false;
+
     Node[,] GOs = new Node[40,40];
     public List<Node> currentPath = null;
 
@@ -33,9 +35,9 @@ public class MyNavMesh : MonoBehaviour
     public GameObject cube;
     public int gridResolution = 1;
 
-    public bool pathfind = true;
+    public bool pathfind = false;
     bool nodesCollision = true;
-    bool moveOnPath = true;
+    bool moveOnPath = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -154,6 +156,7 @@ public class MyNavMesh : MonoBehaviour
         }
         else
         {
+            chosenNode.obj.GetComponent<MeshRenderer>().material.color = new Color(0, 0, 0, 1);
             pathSoFar.Add(chosenNode);
             return evaluateAdjacentNodes(pathSoFar, dest); // return the 
         }
@@ -165,8 +168,9 @@ public class MyNavMesh : MonoBehaviour
         Debug.Log("start movement");
         Node current, next;
 
-        for (int x = 0; x < path.Count; x++)
+        for (int x = 0; x + 1< path.Count; x++)
         {
+            //if (x == path.Count - 1) { yield break; }
             current = path[x];
             next = path[x + 1];
             float timeMoving = 0.0f;
@@ -176,13 +180,16 @@ public class MyNavMesh : MonoBehaviour
                 yield return null;
                 timeMoving += Time.deltaTime;
             }
-            Debug.Log("next node");
-            //if (x == path.Count - 2) { yield break; }
         }
+    moving = false;
+    Debug.Log("path finished");
+    currentPath = null;
     }
 
     public void startTraverseCoroutine()
     {
+        if (moving == true) { Debug.Log("alredy moving"); return; } 
+        moving = true;
         StartCoroutine(nameof(traversePath), currentPath);
     }
 }

@@ -19,5 +19,6 @@ public class GridNodeCollision : MonoBehaviour
     {
         passable = false;
         gameObject.GetComponent<MeshRenderer>().material.color = new Color(1, 0, 0, 0.17f);
+        gameObject.GetComponent<BoxCollider>().enabled = false;
     }
 }

@@ -13,6 +13,7 @@ public partial class PathToLocationAction : Action
     MyNavMesh nvmScript;
     protected override Status OnStart()
     {
+        Debug.Log("sound event detected at" + Location.Value.ToString());
         nvmScript = GameObject.FindGameObjectWithTag("NVM").GetComponent<MyNavMesh>();
         nvmScript.Astar(Agent.Value.transform.position.x, Agent.Value.transform.position.z, Location.Value.x, Location.Value.z);
         nvmScript.startTraverseCoroutine();

@@ -17,14 +17,15 @@ public class SoundManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Time.time > 2.0f && trigEvent == true)
+        /*if (trigEvent && Time.time > 2.0f)
         {
-            triggerSound(enemy.transform.position);
+            Debug.Log("trigger sound event");
+            triggerSound(transform.position);
             trigEvent = false;
-        }
+        }*/
     }
 
-    void triggerSound(Vector3 location)
+    public void triggerSound(Vector3 location)
     {
         soundEventChannel.SendEventMessage(location);
     }
