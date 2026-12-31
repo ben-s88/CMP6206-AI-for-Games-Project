@@ -7,6 +7,7 @@ using System.Net.NetworkInformation;
 using System.Runtime.InteropServices;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 public struct Node
 {
@@ -25,23 +26,30 @@ public class MyNavMesh : MonoBehaviour
 {
     bool moving = false;
 
-    Node[,] GOs = new Node[40,40];
+    static Node[,] GOs = new Node[40,40];
     public List<Node> currentPath = null;
 
-    public bool debugNodes = true;
+    static public bool debugNodes = true;
     public GameObject enemy;
     public GameObject Player;
+    public float moveTime = 0.5f;
 
     public GameObject cube;
     public int gridResolution = 1;
 
-    public bool pathfind = false;
-    bool nodesCollision = true;
+    bool nodesCollision = false;
+    static bool createMesh = true;
     bool moveOnPath = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        createNavMesh();
+        if(createMesh)
+        {
+            createMesh = false;
+            nodesCollision = true;
+            createNavMesh();
+        }
+        
     }
 
     
@@ -52,33 +60,18 @@ public class MyNavMesh : MonoBehaviour
         //GOs[(int)enemy.transform.position.x, (int)enemy.transform.position.z].GetComponent<MeshRenderer>().material.color = new Color(1, 1, 0, 0.17f);
 
         //Astar(enemy.transform.position.x, enemy.transform.position.z, Player.transform.position.x, Player.transform.position.z);
-
-        if (pathfind)
-        {
-            Astar(enemy.transform.position.x, enemy.transform.position.z, Player.transform.position.x, Player.transform.position.z);
-
-            
-            pathfind = false;
-        }
-
-        if (currentPath != null && moveOnPath)
-        {
-            StartCoroutine(nameof(traversePath), currentPath);
-            moveOnPath = false;
-        }
     }
 
     private void LateUpdate()
     {
         if (nodesCollision)
         {
+            nodesCollision = false;
             for (int x = 0; x < 40; x++)
             for (int z = 0;  z < 40;  z++)
             {
                     GOs[x, z].passable = GOs[x, z].obj.GetComponent<GridNodeCollision>().passable;
             }
-
-            nodesCollision = false;
         }
     }
 
@@ -162,7 +155,7 @@ public class MyNavMesh : MonoBehaviour
         }
     }
 
-    float moveTime = 0.5f;
+
     public IEnumerator traversePath(List<Node> path)
     {
         Debug.Log("start movement");
@@ -183,13 +176,16 @@ public class MyNavMesh : MonoBehaviour
         }
     moving = false;
     Debug.Log("path finished");
-    currentPath = null;
     }
 
     public void startTraverseCoroutine()
     {
-        if (moving == true) { Debug.Log("alredy moving"); return; } 
         moving = true;
         StartCoroutine(nameof(traversePath), currentPath);
+    }
+
+    public bool checkIfMoving()
+    {
+        return moving;
     }
 }
