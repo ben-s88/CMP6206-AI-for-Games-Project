@@ -26,10 +26,11 @@ public class MyNavMesh : MonoBehaviour
 {
     bool moving = false;
 
-    static Node[,] GOs = new Node[40,40];
+    [DoNotSerialize]
+    static public Node[,] GOs = new Node[40,40];
     public List<Node> currentPath = null;
 
-    static public bool debugNodes = true;
+    static public bool debugNodes = false;
     public GameObject enemy;
     public GameObject Player;
     public float moveTime = 0.5f;
@@ -181,11 +182,19 @@ public class MyNavMesh : MonoBehaviour
     public void startTraverseCoroutine()
     {
         moving = true;
+        Debug.Log("path start");
         StartCoroutine(nameof(traversePath), currentPath);
     }
 
     public bool checkIfMoving()
     {
         return moving;
+    }
+
+    public void abandandonPath()
+    {
+        StopCoroutine(nameof(traversePath));
+        currentPath = null;
+        moving = false;
     }
 }
