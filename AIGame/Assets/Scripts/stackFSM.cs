@@ -17,10 +17,11 @@ public class stackFSM : MonoBehaviour
 
     MyNavMesh MouseNVM;
     Vector3 startPos;
+    Vector3 returnPos = new(37, 0.0f, 37);
     public GameObject enemy;
     public GameObject Food;
     GameObject foodInstance;
-    Vector3[] foodPosList = { new(20, 0.7f, 20), new(37, 0.7f, 37), new(2, 0.7f, 2),  new(37, 0.7f, 2)};
+    Vector3[] foodPosList = { new(20, 0.7f, 20), new(2, 0.7f, 2),  new(37, 0.7f, 2)};
     bool returning = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -47,7 +48,8 @@ public class stackFSM : MonoBehaviour
             if ((int)transform.position.x == (int)startPos.x && (int)transform.position.z == (int)startPos.z) { return; }
             Debug.Log("fleeing");
             stateStack.Push(state.FLEE);
-            MouseNVM.moveTime = 0.5f;
+            //returning = false;
+            MouseNVM.moveTime = 0.3f;
             MouseNVM.abandandonPath();
             MouseNVM.Astar(transform.position.x, transform.position.z, startPos.x, startPos.z);
             MouseNVM.startTraverseCoroutine();
@@ -74,12 +76,13 @@ public class stackFSM : MonoBehaviour
             case state.FLEE:
                 if (!MouseNVM.checkIfMoving())
                 {
-                    MouseNVM.moveTime = 0.3f;
+                    MouseNVM.moveTime = 0.4f;
+                    returning = false;
                     stateStack.Pop();
                 }
                 break;
             case state.RETURN:
-                if (!MouseNVM.checkIfMoving())
+                if (!MouseNVM.checkIfMoving() && returning)
                 { 
                     returning = false;
                     stateStack.Pop();
@@ -90,7 +93,7 @@ public class stackFSM : MonoBehaviour
                 if (returning) { break; }
                 returning = true;
                 MouseNVM.abandandonPath();
-                MouseNVM.Astar(transform.position.x, transform.position.z, startPos.x, startPos.z);
+                MouseNVM.Astar(transform.position.x, transform.position.z, returnPos.x, returnPos.z);
                 MouseNVM.startTraverseCoroutine();
                 break;
         }

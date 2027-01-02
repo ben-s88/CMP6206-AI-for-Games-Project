@@ -168,6 +168,7 @@ public class MyNavMesh : MonoBehaviour
             current = path[x];
             next = path[x + 1];
             float timeMoving = 0.0f;
+            enemy.transform.LookAt(next.obj.transform.position);
             while (next.obj.transform.position != enemy.transform.position)
             {
                 enemy.transform.position = Vector3.Lerp(current.obj.transform.position, next.obj.transform.position, Mathf.Min( timeMoving / moveTime, 1.0f));

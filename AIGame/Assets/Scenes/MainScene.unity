@@ -1401,7 +1401,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MyNavMesh
   enemy: {fileID: 1654603474}
   Player: {fileID: 2137155346}
-  moveTime: 0.3
+  moveTime: 0.4
   cube: {fileID: 4074797618294574063, guid: 75446ad0e8aec5f4dbc065c9f1e918e5, type: 3}
   gridResolution: 1
 --- !u!114 &1654603476

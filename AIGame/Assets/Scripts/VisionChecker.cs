@@ -4,6 +4,7 @@ using UnityEngine;
 public class VisionChecker : MonoBehaviour
 {
     public float viewAngle;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -33,7 +34,7 @@ public class VisionChecker : MonoBehaviour
                     if (hit.transform.gameObject.CompareTag("Player"))
                     {
                         Debug.Log("Player in view radius " + angle.ToString());
-                        //Destroy(hit.rigidbody.gameObject);
+                        Destroy(hit.rigidbody.gameObject);
                     }
                 }
             }

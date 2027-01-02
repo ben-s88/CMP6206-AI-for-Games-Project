@@ -16,9 +16,10 @@ public partial class PathToLocationAction : Action
     protected override Status OnStart()
     {
         nvmScript = GameObject.FindGameObjectWithTag("NVM").GetComponent<MyNavMesh>();
-        if (nvmScript.checkIfMoving()) { Debug.Log("already moving"); return Status.Running; }
+        //if (nvmScript.checkIfMoving()) { Debug.Log("already moving"); return Status.Running; }
         Debug.Log("sound event detected at" + Location.Value.ToString());
-        
+
+        nvmScript.abandandonPath();
         nvmScript.Astar(Agent.Value.transform.position.x, Agent.Value.transform.position.z, Location.Value.x, Location.Value.z);
         nvmScript.startTraverseCoroutine();
         return Status.Running;
